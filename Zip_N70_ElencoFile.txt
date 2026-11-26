@@ -1,7 +1,10 @@
 //ATTENZIONE AGLI SPAZI DI FINE RIGA non ci devono essere altrimenti non salva
 //questo è il secondo esempio con path e file liberi senza .\ e sembra che funziona
 //............................................................................//
+.git\
+.gitignore
 AA__________________________________________________________________________AA.txt
+AA_BACKUP_GITHUB\
 DATI\
 GENERA_MASTER_PLAN.bat
 git_CANCELLA_TUTTI_I_DATI_IN_GITHUB.BAT
@@ -20,6 +23,7 @@ MASTER_PLAN\
 MSYS_N02________________________________________________________________MSYS.txt
 Project_AA_PROJECT_MASTER.sublime-project
 Project_AA_PROJECT_MASTER.sublime-workspace
+README.md
 README_PROJET_MASTER.md
 STRUMENTI\
 ZIP_7ZIP_________________________________________________________________ZZ.txt
