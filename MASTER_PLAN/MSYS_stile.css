@@ -10,5 +10,8 @@ h3{font-size:16px;margin:20px 0 6px}a{color:var(--acc)}code{background:var(--cod
 pre{background:var(--cod);padding:10px;overflow:auto;border-radius:4px}pre code{padding:0}
 .tab{overflow-x:auto}table{border-collapse:collapse;margin:8px 0;font-size:14px}th,td{border:1px solid var(--bd);padding:4px 8px;text-align:left;vertical-align:top}th{background:var(--th)}
 .nota{background:var(--nota);border-left:4px solid var(--acc);padding:8px 12px;margin:10px 0}li.l1{margin-left:18px}li.l2{margin-left:36px}li.l3{margin-left:54px}
+.toc a.sub{font-size:12px;padding:2px 0 2px 20px;color:#1a5fb4;border-left:2px solid var(--bd)}.toc a.sub:hover{color:#0b3d91;border-color:#1a5fb4}
+a.micro{color:#1a5fb4;font-weight:600}a.micro:hover{color:#0b3d91}
+@media (prefers-color-scheme:dark){.toc a.sub,a.micro{color:#78aeff}.toc a.sub:hover,a.micro:hover{color:#a8cbff}}
 footer{color:var(--sec);font-size:12px;text-align:center;padding:24px}
 @media (max-width:760px){main{display:block;padding:12px 16px}.toc{display:none}}

@@ -22,6 +22,48 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))        # ...\
 CARTELLA_MP = os.path.join(BASE, "MASTER_PLAN")
 JSON_INV = os.path.join(BASE, "DATI", "inventario.json")
 CSS = "MSYS_stile.css"
+MSYS_DIR = os.path.dirname(BASE)                                          # ...\MSYS (cartella MASTER)
+CARTELLA_SCHEDE = "MICROPROGETTI"        # schede generate dai README dei microprogetti senza master plan
+README_GENERICI = {"readme.md", "readme_cartelle_msys.md", "readme_classi_progetto.md",
+                   "readme_msys_df00_base.md", "readme_chatgpt.md"}
+
+# #01b# link ai microprogetti -----------------------------------------------------------------------
+#   Nelle tabelle con le colonne "Codice" e "Cartella" (es. #04 Mappa dei microprogetti) codice e
+#   cartella diventano link che aprono IN UNA NUOVA SCHEDA il master plan del microprogetto:
+#     1) <cartella>\MASTER_PLAN\*00_MASTER_PLAN.html   2) altro .html in MASTER_PLAN\ o OBJECT\MASTER_PLAN\
+#     3) altrimenti una scheda generata dal README specifico -> MASTER_PLAN\MICROPROGETTI\<cartella>.html
+#   Le stesse voci compaiono come sotto menu nel menu a sinistra.
+SCHEDE = {}                                                               # cartella -> percorso README
+
+def url_relativo(percorso):
+    from urllib.parse import quote
+    return quote(os.path.relpath(percorso, CARTELLA_MP).replace("\\", "/"))
+
+def master_plan_di(cartella):
+    """url (relativo a MASTER_PLAN\\) della pagina del microprogetto, oppure None"""
+    d = os.path.join(MSYS_DIR, cartella)
+    if not cartella or not os.path.isdir(d):
+        return None
+    if os.path.normcase(d) == os.path.normcase(BASE):
+        return "MSYS_00_MASTER_PLAN.html"
+    for sotto in ("MASTER_PLAN", os.path.join("OBJECT", "MASTER_PLAN")):
+        mp = os.path.join(d, sotto)
+        if not os.path.isdir(mp):
+            continue
+        html = sorted(f for f in os.listdir(mp) if f.lower().endswith(".html"))
+        scelta = ([f for f in html if re.search(r"00_MASTER_PLAN\.html$", f, re.I)] or
+                  [f for f in html if not re.search(r"_\d{4}_\d{2}_\d{2}", f)] or html)
+        if scelta:
+            return url_relativo(os.path.join(mp, scelta[0]))
+    readme = sorted((f for f in os.listdir(d) if re.match(r"readme.*\.md$", f, re.I)),
+                    key=lambda f: (f.lower() in README_GENERICI, f.lower() != "readme.md", f.lower()))
+    if readme:
+        SCHEDE[cartella] = os.path.join(d, readme[0])
+        return "%s/%s.html" % (CARTELLA_SCHEDE, cartella)
+    return None
+
+def link_nuova_scheda(url, testo_html):
+    return '<a class="micro" href="%s" target="_blank" rel="noopener">%s</a>' % (escape(url), testo_html)
 
 # #02# testo in linea -------------------------------------------------------------------------------
 def in_linea(t):
@@ -66,17 +108,32 @@ def md_a_html(testo):
                 titolo = tx
             a = ancora(tx)
             if liv == 2:
-                indice.append((a, tx))
+                indice.append(("#" + a, in_linea(tx), False))
             out.append('<h%d id="%s">%s</h%d>' % (liv, a, in_linea(tx), liv))
             i += 1; continue
         if s == "---":
             out.append("<hr>"); i += 1; continue
         if s.startswith("|") and i + 1 < len(righe) and re.match(r"^\|?\s*:?-{2,}", righe[i + 1].strip()):
             celle = lambda x: [c.strip() for c in x.strip().strip("|").split("|")]
+            intest = [c.strip("*` ").lower() for c in celle(s)]
+            ic = intest.index("codice") if "codice" in intest else -1
+            ik = intest.index("cartella") if "cartella" in intest else -1
             out.append('<div class="tab"><table><thead><tr>' + "".join("<th>%s</th>" % in_linea(c) for c in celle(s)) + "</tr></thead><tbody>")
             i += 2
             while i < len(righe) and righe[i].strip().startswith("|"):
-                out.append("<tr>" + "".join("<td>%s</td>" % in_linea(c) for c in celle(righe[i])) + "</tr>")
+                cc = celle(righe[i])
+                html_celle = [in_linea(c) for c in cc]
+                if ic >= 0 and ik >= 0 and max(ic, ik) < len(cc):
+                    cartella = cc[ik].strip("`* ")
+                    url = master_plan_di(cartella)
+                    if url:
+                        codice = cc[ic].strip("`* ")
+                        html_celle[ik] = link_nuova_scheda(url, escape(cartella))
+                        if re.match(r"^[A-Za-z]{2}\d{2}", codice):
+                            html_celle[ic] = link_nuova_scheda(url, escape(codice))
+                        etich = (codice + " " if re.match(r"^[A-Za-z]{2}\d{2}", codice) else "") + cartella
+                        indice.append((url, escape(etich), True))
+                out.append("<tr>" + "".join("<td>%s</td>" % c for c in html_celle) + "</tr>")
                 i += 1
             out.append("</tbody></table></div>"); continue
         if s.startswith(">"):
@@ -105,17 +162,22 @@ def md_a_html(testo):
     return titolo, indice, "\n".join(out)
 
 # #04# pagina html ----------------------------------------------------------------------------------
-def pagina(titolo, indice, corpo, altre):
-    menu = "".join('<a href="%s">%s</a>' % (escape(f), escape(n)) for f, n in altre)
-    toc = "".join('<a href="#%s">%s</a>' % (a, in_linea(t)) for a, t in indice)
+def pagina(titolo, indice, corpo, altre, prefisso="", sorgente="file .md con lo stesso nome"):
+    menu = "".join('<a href="%s%s">%s</a>' % (prefisso, escape(f), escape(n)) for f, n in altre)
+    toc = []
+    for href, testo, sotto in indice:              # sotto=True: sotto menu di un microprogetto (nuova scheda)
+        if sotto:
+            toc.append('<a class="sub" href="%s" target="_blank" rel="noopener">%s</a>' % (escape(prefisso + href), testo))
+        else:
+            toc.append('<a href="%s">%s</a>' % (escape(href), testo))
     ora = datetime.datetime.now().strftime("%d/%m/%Y %H:%M")
     return """<!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%s</title><link rel="stylesheet" href="%s"></head>
+<title>%s</title><link rel="stylesheet" href="%s%s"></head>
 <body><header><div class="pagine">%s</div></header>
 <main><nav class="toc">%s</nav><article>%s</article></main>
-<footer>generato da STRUMENTI\\genera_master_plan.py il %s &middot; sorgente: file .md con lo stesso nome</footer>
-</body></html>""" % (escape(titolo), CSS, menu, toc, corpo, ora)
+<footer>generato da STRUMENTI\\genera_master_plan.py il %s &middot; sorgente: %s</footer>
+</body></html>""" % (escape(titolo), prefisso, CSS, menu, "".join(toc), corpo, ora, escape(sorgente))
 
 CSS_TESTO = """:root{--sf:#fbfaf7;--tx:#1d2733;--sec:#5b6673;--bd:#d9d6cf;--acc:#9b1c2e;--cod:#eef0f3;--th:#e8ecf2;--nota:#fff6d6}
 @media (prefers-color-scheme:dark){:root{--sf:#16191d;--tx:#e6e8eb;--sec:#a2acb8;--bd:#353b43;--acc:#f07a8a;--cod:#232830;--th:#262d36;--nota:#3a3420}}
@@ -129,6 +191,9 @@ h3{font-size:16px;margin:20px 0 6px}a{color:var(--acc)}code{background:var(--cod
 pre{background:var(--cod);padding:10px;overflow:auto;border-radius:4px}pre code{padding:0}
 .tab{overflow-x:auto}table{border-collapse:collapse;margin:8px 0;font-size:14px}th,td{border:1px solid var(--bd);padding:4px 8px;text-align:left;vertical-align:top}th{background:var(--th)}
 .nota{background:var(--nota);border-left:4px solid var(--acc);padding:8px 12px;margin:10px 0}li.l1{margin-left:18px}li.l2{margin-left:36px}li.l3{margin-left:54px}
+.toc a.sub{font-size:12px;padding:2px 0 2px 20px;color:#1a5fb4;border-left:2px solid var(--bd)}.toc a.sub:hover{color:#0b3d91;border-color:#1a5fb4}
+a.micro{color:#1a5fb4;font-weight:600}a.micro:hover{color:#0b3d91}
+@media (prefers-color-scheme:dark){.toc a.sub,a.micro{color:#78aeff}.toc a.sub:hover,a.micro:hover{color:#a8cbff}}
 footer{color:var(--sec);font-size:12px;text-align:center;padding:24px}
 @media (max-width:760px){main{display:block;padding:12px 16px}.toc{display:none}}"""
 
@@ -223,6 +288,21 @@ def main():
         titolo, indice, corpo = md_a_html(open(os.path.join(CARTELLA_MP, f), encoding="utf-8-sig").read())
         open(os.path.join(CARTELLA_MP, f[:-3] + ".html"), "w", encoding="utf-8").write(pagina(titolo or f, indice, corpo, altre))
         print("html:", f[:-3] + ".html")
+    # schede dei microprogetti senza master plan (dal README specifico)
+    if SCHEDE:
+        os.makedirs(os.path.join(CARTELLA_MP, CARTELLA_SCHEDE), exist_ok=True)
+    for cartella, readme in sorted(SCHEDE.items()):
+        testo = open(readme, encoding="utf-8-sig", errors="replace").read()
+        titolo, indice, corpo = md_a_html(testo)
+        rel = os.path.relpath(readme, MSYS_DIR)
+        avviso = ('<div class="nota">Il microprogetto <code>%s</code> non ha ancora un master plan: questa scheda '
+                  'e\' generata dal suo README (<code>%s</code>).</div>' % (escape(cartella), escape(rel)))
+        indice = [(h, t, False) for h, t, s in indice]
+        out = os.path.join(CARTELLA_MP, CARTELLA_SCHEDE, cartella + ".html")
+        open(out, "w", encoding="utf-8").write(pagina(cartella + (" - " + titolo if titolo else ""), indice,
+                                                      ("" if titolo else "<h1>%s</h1>" % escape(cartella)) + avviso + corpo,
+                                                      altre, prefisso="../", sorgente="MSYS\\" + rel))
+        print("scheda:", CARTELLA_SCHEDE + "/" + cartella + ".html")
 
 if __name__ == "__main__":
     main()

@@ -7,8 +7,8 @@
 <h2 id="database-per-microprogetto">Database per microprogetto</h2>
 <div class="tab"><table><thead><tr><th>Cartella</th><th>Database</th><th>KB</th><th>Tabelle</th><th>Collegate</th><th>Query</th><th>Form</th><th>Report</th><th>Macro</th><th>Moduli</th><th>Modificato</th></tr></thead><tbody>
 <tr><td>MSYS_ATTIVA_GEST</td><td><code>MSYS_ATTIVA_GEST_OGGETTI.mdb</code></td><td>10416</td><td>4</td><td>51</td><td>178</td><td>37</td><td>1</td><td>1</td><td>9</td><td>2026-11-22 23:26</td></tr>
-<tr><td>MSys_DF00</td><td><code>GE_MSys_DF00.mdb</code></td><td>888</td><td>0</td><td>2</td><td>3</td><td>2</td><td>2</td><td>0</td><td>4</td><td>2026-11-22 23:16</td></tr>
-<tr><td>MSys_DF00</td><td><code>MSys_DF00.mdb</code></td><td>1644</td><td>4</td><td>0</td><td>3</td><td>2</td><td>1</td><td>0</td><td>2</td><td>2026-11-07 18:13</td></tr>
+<tr><td>MSys_AA_PROJECT_E_MASTER_PLAN</td><td><code>GE_MSys_AA_PROJECT_E_MASTER_PLAN.mdb</code></td><td>888</td><td>0</td><td>2</td><td>3</td><td>2</td><td>2</td><td>0</td><td>4</td><td>2026-11-22 23:16</td></tr>
+<tr><td>MSys_AA_PROJECT_E_MASTER_PLAN</td><td><code>MSys_AA_PROJECT_E_MASTER_PLAN.mdb</code></td><td>1644</td><td>4</td><td>0</td><td>3</td><td>2</td><td>1</td><td>0</td><td>2</td><td>2026-11-07 18:13</td></tr>
 <tr><td>MSys_DF01</td><td><code>GE_MSys_DF01_COMANDI.mdb</code></td><td>3680</td><td>1</td><td>3</td><td>2</td><td>3</td><td>1</td><td>6</td><td>5</td><td>2026-11-21 19:08</td></tr>
 <tr><td>MSys_DF01</td><td><code>MSys_DF01.mdb</code></td><td>1232</td><td>4</td><td>3</td><td>4</td><td>3</td><td>2</td><td>6</td><td>3</td><td>2026-11-21 19:40</td></tr>
 <tr><td>MSys_DF02</td><td><code>GE_MSys_DF02.mdb</code></td><td>888</td><td>0</td><td>2</td><td>3</td><td>2</td><td>2</td><td>0</td><td>4</td><td>2026-11-22 23:16</td></tr>
@@ -43,7 +43,7 @@
 <h2 id="collegamenti-di-tb99-link-per-microprogetto">Collegamenti di TB99_LINK per microprogetto</h2>
 <p>Regola: TB99 collega le tabelle di TUTTI i microprogetti, da DF01 a TB40_PROG, piu' TREEVIEW.</p>
 <div class="tab"><table><thead><tr><th>Microprogetto</th><th>Database con tabelle locali</th><th>Tabelle collegate in TB99</th></tr></thead><tbody>
-<tr><td>MSys_DF00</td><td><code>MSys_DF00.mdb</code> (4)</td><td><strong>NESSUNA</strong></td></tr>
+<tr><td>MSys_AA_PROJECT_E_MASTER_PLAN</td><td><code>MSys_AA_PROJECT_E_MASTER_PLAN.mdb</code> (4)</td><td><strong>NESSUNA</strong></td></tr>
 <tr><td>MSys_DF01</td><td><code>GE_MSys_DF01_COMANDI.mdb</code> (1)</td><td><strong>NESSUNA</strong></td></tr>
 <tr><td>MSys_DF01</td><td><code>MSys_DF01.mdb</code> (4)</td><td>3</td></tr>
 <tr><td>MSys_DF02</td><td><code>MSys_DF02.mdb</code> (4)</td><td>2</td></tr>
@@ -78,7 +78,7 @@
 <tr><td><code>MODELLO_FrS01_01_MODELLO_ELENCO</code></td><td>form</td><td>MSys_TB01_PROGETTI, MSys_TB06_MENU, MSys_TB99_LINK</td></tr>
 <tr><td><code>Msys_DF01_Frm01_M01_GE_COMANDI</code></td><td>form</td><td>MSYS_ATTIVA_GEST, MSys_DF01</td></tr>
 <tr><td><code>Msys_DF01_Frm01_S01_COMANDI</code></td><td>form</td><td>MSYS_ATTIVA_GEST, MSys_DF01</td></tr>
-<tr><td><code>Msys_DF02_Frm01_01_TIPO_OGGETTI</code></td><td>form</td><td>MSys_DF00, MSys_DF02, MSys_DF03, MSys_DF04</td></tr>
+<tr><td><code>Msys_DF02_Frm01_01_TIPO_OGGETTI</code></td><td>form</td><td>MSys_AA_PROJECT_E_MASTER_PLAN, MSys_DF02, MSys_DF03, MSys_DF04</td></tr>
 <tr><td><code>Msys_DF11_Frm01_M01_GE_CODICE_PROGETTI_TUTTI</code></td><td>form</td><td>MSys_DF11, MSys_TB01_PROGETTI</td></tr>
 <tr><td><code>Msys_DF11_Frm01_S01_COD_PROGETTI</code></td><td>form</td><td>MSys_DF11, MSys_TB01_PROGETTI</td></tr>
 <tr><td><code>MSys_TAB502_Frm01_01_VISUAL_PAG_SEMPLICE</code></td><td>form</td><td>MSYS_ATTIVA_GEST, MSys_TB01_PROGETTI</td></tr>
@@ -103,12 +103,12 @@
 <tr><td><code>Macro1</code></td><td>macro</td><td>MSys_TB06_MENU, MSys_TREEVIEW, Msys_TB12_FILES</td></tr>
 <tr><td><code>Macro______________________Macro________________________________</code></td><td>macro</td><td>MSys_TB06_MENU, Msys_TB12_FILES</td></tr>
 <tr><td><code>CARICA_Mdl01_LIBRERIE</code></td><td>moduli</td><td>MSYS_ATTIVA_GEST, Msys_TB30_UTIL</td></tr>
-<tr><td><code>CLASSE_ATTI_Tb01_Gestione</code></td><td>moduli</td><td>MSys_DF00, MSys_DF01, MSys_DF02, MSys_DF03, MSys_DF04, MSys_TB01_PROGETTI, MSys_TREEVIEW</td></tr>
+<tr><td><code>CLASSE_ATTI_Tb01_Gestione</code></td><td>moduli</td><td>MSys_AA_PROJECT_E_MASTER_PLAN, MSys_DF01, MSys_DF02, MSys_DF03, MSys_DF04, MSys_TB01_PROGETTI, MSys_TREEVIEW</td></tr>
 <tr><td><code>CLASSE_ATTI_TB01_GESTIONE</code></td><td>moduli</td><td>MSys_DF11, MSys_TB01_PROGETTI</td></tr>
-<tr><td><code>CLASSE_GESTIONE_OGGETTI_DATABASE</code></td><td>moduli</td><td>MSYS_ATTIVA_GEST, MSys_DF00, MSys_DF01, MSys_DF02, MSys_DF03, MSys_DF04, MSys_TB01_PROGETTI, MSys_TB06_MENU, MSys_TB40_PROG, MSys_TREEVIEW, Msys_TB30_UTIL</td></tr>
+<tr><td><code>CLASSE_GESTIONE_OGGETTI_DATABASE</code></td><td>moduli</td><td>MSYS_ATTIVA_GEST, MSys_AA_PROJECT_E_MASTER_PLAN, MSys_DF01, MSys_DF02, MSys_DF03, MSys_DF04, MSys_TB01_PROGETTI, MSys_TB06_MENU, MSys_TB40_PROG, MSys_TREEVIEW, Msys_TB30_UTIL</td></tr>
 <tr><td><code>Modulo1</code></td><td>moduli</td><td>MSys_TB01_PROGETTI, MSys_TB06_MENU, MSys_TREEVIEW</td></tr>
 <tr><td><code>Modulo2</code></td><td>moduli</td><td>MSys_TB01_PROGETTI, MSys_TREEVIEW</td></tr>
-<tr><td><code>Msys_DF11_Mdl01_COLLEGA_PROGETTI</code></td><td>moduli</td><td>MSys_DF00, MSys_DF02, MSys_DF03, MSys_DF04, MSys_DF11</td></tr>
+<tr><td><code>Msys_DF11_Mdl01_COLLEGA_PROGETTI</code></td><td>moduli</td><td>MSys_AA_PROJECT_E_MASTER_PLAN, MSys_DF02, MSys_DF03, MSys_DF04, MSys_DF11</td></tr>
 <tr><td><code>Msys_GEFILE_CARICA_Mdl01_LIBRERIE</code></td><td>moduli</td><td>MSYS_ATTIVA_GEST, Msys_TB30_UTIL</td></tr>
 <tr><td><code>MSys_LOG_EVENTI</code></td><td>moduli</td><td>MSYS_ATTIVA_GEST, MSys_TB40_PROG</td></tr>
 <tr><td><code>MSys_TB12_Cls01_LOG</code> <em>(distribuito da TB12)</em></td><td>moduli</td><td>MSys_TB99_LINK, Msys_TB12_FILES, Msys_TB30_UTIL</td></tr>
@@ -120,12 +120,12 @@
 <tr><td><code>MSys_TB12_Mdl03_SERVIZI</code> <em>(distribuito da TB12)</em></td><td>moduli</td><td>MSys_TB99_LINK, Msys_TB12_FILES, Msys_TB30_UTIL</td></tr>
 <tr><td><code>MSys_UTIL_OGGETTI</code></td><td>moduli</td><td>MSYS_ATTIVA_GEST, MSys_TB40_PROG</td></tr>
 <tr><td><code>MODELLO_Qry01_08___________________________UNION</code></td><td>query</td><td>MSys_TB01_PROGETTI, MSys_TB99_LINK, Msys_TB30_UTIL</td></tr>
-<tr><td><code>MSSys_DF02_Qry01_01_SELECT_TIPO_OGGETTO</code></td><td>query</td><td>MSYS_ATTIVA_GEST, MSys_DF00, MSys_DF02, MSys_DF03, MSys_DF04, MSys_TB01_PROGETTI, MSys_TB06_MENU</td></tr>
+<tr><td><code>MSSys_DF02_Qry01_01_SELECT_TIPO_OGGETTO</code></td><td>query</td><td>MSYS_ATTIVA_GEST, MSys_AA_PROJECT_E_MASTER_PLAN, MSys_DF02, MSys_DF03, MSys_DF04, MSys_TB01_PROGETTI, MSys_TB06_MENU</td></tr>
 <tr><td><code>MSsys_DF05_Qry01_ATTRIBUTI</code></td><td>query</td><td>MSYS_ATTIVA_GEST, MSys_DF05</td></tr>
 <tr><td><code>MSys_DF01_COMANDI_Qry01_01_SELECT_TUTTI</code></td><td>query</td><td>MSYS_ATTIVA_GEST, MSys_DF01</td></tr>
 <tr><td><code>Msys_DF01_COMANDI_Qry01_02_GROUP_TIPO</code></td><td>query</td><td>MSYS_ATTIVA_GEST, MSys_DF01</td></tr>
 <tr><td><code>Msys_DF01Qry01_01_COMANDI_TUTTI</code></td><td>query</td><td>MSYS_ATTIVA_GEST, MSys_DF01</td></tr>
-<tr><td><code>Msys_DF02_Qry01_01_TIPO_OGGETTI</code></td><td>query</td><td>MSYS_ATTIVA_GEST, MSys_DF00, MSys_DF02, MSys_DF04, MSys_TB01_PROGETTI</td></tr>
+<tr><td><code>Msys_DF02_Qry01_01_TIPO_OGGETTI</code></td><td>query</td><td>MSYS_ATTIVA_GEST, MSys_AA_PROJECT_E_MASTER_PLAN, MSys_DF02, MSys_DF04, MSys_TB01_PROGETTI</td></tr>
 <tr><td><code>Msys_DF11_PROGETTI_Qry01_01_ELEMENTI</code></td><td>query</td><td>MSYS_ATTIVA_GEST, MSys_DF11</td></tr>
 <tr><td><code>Msys_DF11_Qry01_01_COD_PROGETTO</code></td><td>query</td><td>MSYS_ATTIVA_GEST, MSys_DF11, MSys_TB01_PROGETTI</td></tr>
 <tr><td><code>Msys_DF13_Qry01_01_DLL_PROGETTO</code></td><td>query</td><td>MSYS_ATTIVA_GEST, MSys_DF11, MSys_DF13</td></tr>
@@ -208,7 +208,7 @@
 <tr><td><code>Dbase_Rpt00_________________DbaseReport_________________________</code></td><td>report</td><td>MSys_TB06_MENU, Msys_TB12_FILES</td></tr>
 <tr><td><code>Dbase_Rpt01_________________DbaseReportAttivita</code></td><td>report</td><td>MSys_TB06_MENU, Msys_TB12_FILES</td></tr>
 <tr><td><code>Dbase_Rpt01_N01_Dbase_Esempio</code></td><td>report</td><td>MSys_TB06_MENU, Msys_TB12_FILES</td></tr>
-<tr><td><code>Report1</code></td><td>report</td><td>MSys_DF00, MSys_DF02, MSys_DF03, MSys_DF04, MSys_TB01_PROGETTI, MSys_TB06_MENU, MSys_TB99_LINK, Msys_TB12_FILES, Msys_TB30_UTIL</td></tr>
+<tr><td><code>Report1</code></td><td>report</td><td>MSys_AA_PROJECT_E_MASTER_PLAN, MSys_DF02, MSys_DF03, MSys_DF04, MSys_TB01_PROGETTI, MSys_TB06_MENU, MSys_TB99_LINK, Msys_TB12_FILES, Msys_TB30_UTIL</td></tr>
 <tr><td><code>Report____________________Report________________________________</code></td><td>report</td><td>MSys_TB01_PROGETTI, MSys_TB06_MENU, MSys_TB99_LINK, MSys_TREEVIEW, Msys_TB12_FILES, Msys_TB30_UTIL</td></tr>
 </tbody></table></div>
 <h2 id="elenco-completo-degli-oggetti">Elenco completo degli oggetti</h2>
@@ -240,7 +240,7 @@
 <li class="l1"><code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS_OGGETTI\MSYS\MDB\TAB_CONTROL_MASTER_(401_402_501_502)\MDB\Msys_TAB502_VISUAL_PAG_SEMPLICE.mdb</code>: <code>MSys_TB0502_}--------------------------------------------------@</code>, <code>MSys_TB0502_VISUAL_PAG_SEMPLICE</code>, <code>MSys_TB0502_VISUAL_PAG_SEMPLICE_TMP</code></li>
 <li class="l1"><code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS\MSys_TB40_PROG\MDB\MSys_TB40_PROG.mdb</code>: <code>MSys_TB40_}----------------------------------------------------@</code>, <code>MSys_TB40_Tb01_PROGETTI</code>, <code>MSys_TB40_Tb01_PROGETTI_TMP</code>, <code>MSys_TB40_Tb02_PAGINE</code>, <code>MSys_TB40_Tb02_PAGINE_TMP</code></li>
 </ul>
-<h3 id="msys-df00-ge-msys-df00-mdb">MSys_DF00 \ GE_MSys_DF00.mdb</h3>
+<h3 id="msys-aa-project-e-master-plan-ge-msys-aa-project-e-master-plan-mdb">MSys_AA_PROJECT_E_MASTER_PLAN \ GE_MSys_AA_PROJECT_E_MASTER_PLAN.mdb</h3>
 <ul>
 <li class="l0"><strong>Query (3)</strong>: <code>MSSys_DF02_Qry01_01_SELECT_TIPO_OGGETTO</code>, <code>Msys_DF02_Qry01_}----------------------------------------------@</code>, <code>Msys_DF02_Qry01_01_TIPO_OGGETTI</code></li>
 <li class="l0"><strong>Form (2)</strong>: <code>Msys_DF02_Frm01_}------------------------------------------@</code>, <code>Msys_DF02_Frm01_01_TIPO_OGGETTI</code></li>
@@ -249,7 +249,7 @@
 <li class="l0"><strong>Collegate (2)</strong>:</li>
 <li class="l1"><code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS_OGGETTI\MSYS\MDB\MSys_DF02\MDB\MSys_DF02.mdb</code>: <code>MSys_DF02_}----------------------------------------------------@</code>, <code>MSys_DF02_TIPO_OGGETTO</code></li>
 </ul>
-<h3 id="msys-df00-msys-df00-mdb">MSys_DF00 \ MSys_DF00.mdb</h3>
+<h3 id="msys-aa-project-e-master-plan-msys-aa-project-e-master-plan-mdb">MSys_AA_PROJECT_E_MASTER_PLAN \ MSys_AA_PROJECT_E_MASTER_PLAN.mdb</h3>
 <ul>
 <li class="l0"><strong>Tabelle (4)</strong>: <code>Errori di incollamento</code>, <code>MSys_{@===================================================@}_Tab</code>, <code>MSys_DF02_}----------------------------------------------------@</code>, <code>MSys_DF02_TIPO_OGGETTO</code></li>
 <li class="l0"><strong>Query (3)</strong>: <code>MSSys_DF02_Qry01_01_SELECT_TIPO_OGGETTO</code>, <code>Msys_DF02_Qry01_}----------------------------------------------@</code>, <code>Msys_DF02_Qry01_01_TIPO_OGGETTI</code></li>
@@ -581,5 +581,5 @@
 <li class="l0"><strong>Collegate (4)</strong>:</li>
 <li class="l1"><code>C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS\MSys_DF13\MDB\MSys_DF13.mdb</code>: <code>MSys_DF13_}----------------------------------------------------@</code>, <code>Msys_DF13_DLL_PROGETTO</code>, <code>Msys_DF14_DLL_LIBRERIE</code>, <code>Msys_DLL_LIBRERIE</code></li>
 </ul></article></main>
-<footer>generato da STRUMENTI\genera_master_plan.py il 22/11/2026 23:40 &middot; sorgente: file .md con lo stesso nome</footer>
+<footer>generato da STRUMENTI\genera_master_plan.py il 27/11/2026 16:47 &middot; sorgente: file .md con lo stesso nome</footer>
 </body></html>
